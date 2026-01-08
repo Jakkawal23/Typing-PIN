@@ -16,24 +16,29 @@
 
 1.  **สร้าง Environment เสมือน (Virtual Environment):**
 
+    #### สำหรับ Windows
     ```bash
-    # สำหรับ Windows
     python -m venv venv
+    ```
 
-    # สำหรับ Mac/Linux
+    #### สำหรับ Mac/Linux
+    ```bash
     python3 -m venv venv
     ```
 
 2.  **เปิดใช้งาน Environment:**
-
-    ```bash
-    # สำหรับ Mac/Linux
+    #### สำหรับ Mac/Linux
+     ```bash
     source venv/bin/activate
+    ```
 
-    # สำหรับ Windows (Command Prompt)
+    #### สำหรับ Windows (Command Prompt)
+     ```bash
     venv\Scripts\activate
+    ```
 
-    # สำหรับ Windows (PowerShell)
+    #### สำหรับ Windows (PowerShell)
+     ```bash
     .\venv\Scripts\Activate.ps1
     ```
 
@@ -42,12 +47,37 @@
     ติดตั้งไลบรารีที่จำเป็นทั้งหมดจากไฟล์ `requirements.txt` (ซึ่งประกอบด้วย `requests`)
 
     ```bash
-    (venv) pip install -r requirements.txt
+    pip install -r requirements.txt
     ```
+
+## วิธีการตั้งค่าข้อมูล
+
+เมื่อติดตั้งเสร็จสมบูรณ์แล้ว สามารถแก้ไขโค๊ดได้ดังนี้
+
+1. **LATEST_COOKIE**
+    * ใส่ข้อมูล Cookie ล่าสุด
+2. **LATEST_AUTH_URL**
+    * ใส่ข้อมูล Auth URL ล่าสุด
+3. **DYNAMIC_HEADERS**
+    * ใส่ข้อมูล Header ล่าสุด (จำลองเป็น Browser)
+    * แทนที่ข้อมูล "x-XXXXXXX.esn": "",
+    * แทนที่ข้อมูล "x-XXXXXXX.uiversion": "",
+4. **GUID_VALUE**
+    * ใส่ข้อมูล GUID_VALUE
+5. **URL**
+    * URL เว็บของเรา เช่น `http://localhost:5001/`
+6. **BASE_HEADERS**
+    * ใส่ข้อมูล Header ล่าสุด
+    * แทนที่ข้อมูล "Origin": "http://localhost:5001", 
+    * แทนที่ข้อมูล "Referer": "http://localhost:5001/browse", 
+    * แทนที่ข้อมูล "User-Agent": "XXXXXXX",
+7. **HEADERS["x-XXXXXXX.request.id"]**
+    * แทนที่ข้อมูล HEADERS["x-XXXXXXX.request.id"]
+
 
 ## ⚙️ วิธีการรันสคริปต์ (Running the Script)
 
-เมื่อติดตั้งเสร็จสมบูรณ์แล้ว คุณสามารถรันสคริปต์ทดสอบได้ทันที
+เมื่อติดตั้งเสร็จสมบูรณ์ และแก้ไขข้อมูลแล้ว คุณสามารถรันสคริปต์ทดสอบได้ทันที
 
 1.  **ตรวจสอบการตั้งค่า:**
     * โปรดตรวจสอบ `URL` ว่าชี้ไปยัง Endpoint ที่ถูกต้อง
@@ -68,6 +98,10 @@
     สำหรับการทดสอบยิง Loop
     ```bash
     python api_loop_post.py
+    ```
+
+     ```bash
+    python api_loop_post_0000-1000.py 
     ```
 
     ```bash
@@ -121,4 +155,10 @@
 
 ```bash
 (venv) deactivate
+```
 
+## Example
+![Example](/images/20251215_01.png)
+![Example](/images/20251215_02.png)
+![Example](/images/20251215_03.png)
+![Example](/images/20251215_04.png)
